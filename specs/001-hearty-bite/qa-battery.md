@@ -8,7 +8,7 @@ Set `DebugMode = true` in the `Debug` section of `BepInEx/config/com.osmar.Charm
 ## Single player
 - [ ] Log shows `Charm registered: Tooth - Hearty Bite` and `CharmTooth 1.0.0 loaded!`.
 - [ ] Store the valuable in a slot: the slot shows its picture and value.
-- [ ] Hold a food valuable (the pills are a good test) while the Tooth is pocketed and health is below full; press E: the food vanishes, health rises by 1 per $100 of its value (at least 1), the Tooth loses about 20% of its value, the slot shows the new value.
+- [ ] Hold a food valuable (the pills are a good test) while the Tooth is pocketed and health is below full; press E: the food vanishes, health rises by 5 per $100 of its value (at least 1), the Tooth loses about 20% of its value, the slot shows the new value.
 - [ ] Press E twice quickly: the heal happens once.
 - [ ] At full health, press E holding food: nothing happens, the food stays. With `EatAtFullHealth = 1` it is eaten with no heal.
 - [ ] Press E holding a non-food valuable: nothing happens.

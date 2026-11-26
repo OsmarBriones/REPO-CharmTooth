@@ -7,12 +7,12 @@ Hearty Bite: while the Tooth is in your pocket, hold a food valuable and press E
 ## How to Use
 
 1. Find the **Tooth** valuable and store it in a free inventory slot with [Pockets](https://thunderstore.io/c/repo/p/OsmarBriones/Pockets/) (grab it, press the slot key).
-2. Pick up a food valuable (toast, banana bow, red mushroom, gumball, egg, gem burger, milk or pills) and, while holding it, press **E**. You eat it: the valuable is gone (and its value with it) and you heal 1 health point for every $100 it was worth. The Tooth loses a little of its value with every bite.
+2. Pick up a food valuable (toast, banana bow, red mushroom, gumball, egg, gem burger, milk or pills) and, while holding it, press **E**. You eat it: the valuable is gone (and its value with it) and you heal 5 health points for every $100 it was worth. The Tooth loses a little of its value with every bite.
 3. Take the valuable out of the pocket and the power stops.
 
 ## Features
 
-- **Hearty Bite:** food becomes health. A $500 egg heals 5 points; anything worth something heals at least 1. At full health the food is kept (you can change that).
+- **Hearty Bite:** food becomes health. A $500 egg heals 25 points; anything worth something heals at least 1. At full health the food is kept (you can change that).
 - **It costs the valuable:** each use wears away a share of its value, and a worn-out valuable breaks.
 - **Everything is configurable:** wear, how much each $100 heals, whether you may eat at full health, and which valuables count as food. The host's choices apply to everyone.
 
@@ -30,7 +30,7 @@ Settings are in `com.osmar.CharmTooth.cfg` inside `BepInEx/config`, section `Cha
 
 - `Enabled` (default `true`): turn this charm on or off.
 - `WearPercent` (default `20`): share of the Tooth's original value lost on each bite.
-- `HealPerHundredDollars` (default `1`, 0 to 25): health points restored per $100 of the food's current value.
+- `HealPerHundredDollars` (default `5`, 0 to 25): health points restored per $100 of the food's current value.
 - `EatAtFullHealth` (default `0`, 0 or 1): 1 lets you eat food at full health (it is consumed with nothing healed).
 - `FoodNames` (local, read at game start): comma separated list of the valuables that count as food, by their internal names (for example `Valuable Museum Toast`).
 

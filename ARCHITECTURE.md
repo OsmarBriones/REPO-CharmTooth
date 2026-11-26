@@ -16,7 +16,7 @@ While the Tooth is pocketed, pressing E while holding a food valuable eats it: t
 | Setting | Type | Range | Default | Notes |
 |---|---|---|---|---|
 | `WearPercent` | float, % of the Tooth's original value per bite | 0 to 100 | 20 | CharmCore |
-| `HealPerHundredDollars` | float, HP per $100 | 0 to 25 | 1 | host-synced; 0 = nothing heals, so food is kept |
+| `HealPerHundredDollars` | float, HP per $100 | 0 to 25 | 5 | host-synced; 0 = nothing heals, so food is kept |
 | `EatAtFullHealth` | 0/1 flag | 0 to 1 | 0 | host-synced; at 1 food is eaten at full health with no heal |
 | `FoodNames` | string list, local | n/a | the eight food prefabs | read once at startup |
 

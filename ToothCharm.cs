@@ -16,7 +16,7 @@ namespace CharmTooth
 		internal ToothCharm()
 			: base("Tooth", "Tooth - Hearty Bite", defaultWearPercent: 20f, defaultCooldownSeconds: null, PrefabName)
 		{
-			HealPerHundredDollars = AddSetting("HealPerHundredDollars", 1f, 0f, 25f, "Health points restored for every $100 of the food's current value (rounded to the nearest point, at least 1 when the food is worth something). 0 means eating heals nothing.");
+			HealPerHundredDollars = AddSetting("HealPerHundredDollars", 5f, 0f, 25f, "Health points restored for every $100 of the food's current value (rounded to the nearest point, at least 1 when the food is worth something). 0 means eating heals nothing.");
 			EatAtFullHealth = AddSetting("EatAtFullHealth", 0f, 0f, 1f, "0 = Hearty Bite does nothing while your health is full, so food is not wasted. 1 = you may still eat food at full health (it is consumed and wears the Tooth, with nothing healed).");
 		}
 
