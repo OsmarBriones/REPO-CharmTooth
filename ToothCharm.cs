@@ -20,6 +20,8 @@ namespace CharmTooth
 			EatAtFullHealth = AddSetting("EatAtFullHealth", 0f, 0f, 1f, "0 = Hearty Bite does nothing while your health is full, so food is not wasted. 1 = you may still eat food at full health (it is consumed and wears the Tooth, with nothing healed).");
 		}
 
+		public override string? Description => HeartyBiteText.Describe(HealPerHundredDollars.Value);
+
 		/// <summary>Health points per $100 of the food's value (0 to 25).</summary>
 		internal CharmSetting HealPerHundredDollars { get; }
 

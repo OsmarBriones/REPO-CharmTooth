@@ -44,6 +44,10 @@ Provided by CharmCore: the `Debug.DebugMode` setting (off by default) places the
 - E may also be used by other things (other mods, an item the player holds); the bite triggers only with a food valuable in hand.
 - Not verified in game: the E press while holding, the host release plus destroy of a held valuable for a remote client, and the heal effect.
 
+## Held description
+
+`ToothCharm.Description` returns `Domain/HeartyBiteText.Describe`; CharmCore shows it while the valuable is held. Needs a CharmCore build that has `Charm.Description`.
+
 ## Runtime hygiene
 
 Checked against `RepoKit/references/runtime-hygiene.md`, item by item (not verified in game; build and unit tests only).

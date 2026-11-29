@@ -10,6 +10,8 @@ Hearty Bite: while the Tooth is in your pocket, hold a food valuable and press E
 2. Pick up a food valuable (toast, banana bow, red mushroom, gumball, egg, gem burger, milk or pills) and, while holding it, press **E**. You eat it: the valuable is gone (and its value with it) and you heal 5 health points for every $100 it was worth. The Tooth loses a little of its value with every bite.
 3. Take the valuable out of the pocket and the power stops.
 
+Not sure what it does? Hold the Tooth and a short description appears at the bottom of the screen.
+
 ## Features
 
 - **Hearty Bite:** food becomes health. A $500 egg heals 25 points; anything worth something heals at least 1. At full health the food is kept (you can change that).
