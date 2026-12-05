@@ -10,7 +10,7 @@ namespace CharmTooth.Tests
 		public void Describe_UsesTheSettingsInForce1()
 		{
 			Assert.AreEqual(
-				"Press [interact] to eat the food you hold. You heal 5 HP for every $100 it is worth.",
+				"Hold a food valuable and press [interact] to eat it. You heal 5 HP for every $100 it is worth.",
 				HeartyBiteText.Describe(5f));
 		}
 

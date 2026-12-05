@@ -14,7 +14,7 @@ Not sure what it does? Hold the Tooth and a short description appears at the bot
 
 ## Features
 
-- **Hearty Bite:** food becomes health. A $500 egg heals 25 points; anything worth something heals at least 1. At full health the food is kept (you can change that).
+- **Hearty Bite:** food valuables become health. A $500 egg heals 25 points; anything worth something heals at least 1. At full health the valuable is kept (you can change that).
 - **It costs the valuable:** each use wears away a share of its value, and a worn-out valuable breaks.
 - **Everything is configurable:** wear, how much each $100 heals, whether you may eat at full health, and which valuables count as food. The host's choices apply to everyone.
 
@@ -32,8 +32,8 @@ Settings are in `com.osmar.CharmTooth.cfg` inside `BepInEx/config`, section `Cha
 
 - `Enabled` (default `true`): turn this charm on or off.
 - `WearPercent` (default `20`): share of the Tooth's original value lost on each bite.
-- `HealPerHundredDollars` (default `5`, 0 to 25): health points restored per $100 of the food's current value.
-- `EatAtFullHealth` (default `0`, 0 or 1): 1 lets you eat food at full health (it is consumed with nothing healed).
+- `HealPerHundredDollars` (default `5`, 0 to 25): health points restored per $100 of the food valuable's current value.
+- `EatAtFullHealth` (default `0`, 0 or 1): 1 lets you eat food valuables at full health (it is consumed with nothing healed).
 - `FoodNames` (local, read at game start): comma separated list of the valuables that count as food, by their internal names (for example `Valuable Museum Toast`).
 
 Section `Debug`: `DebugMode` (default `false`) places a Tooth on the floor in front of you when a level starts (host or singleplayer) and writes extra log lines. For testing. `SpawnNow` (default `false`, needs `DebugMode`): set it to `true` while a level is running to place one right away; it switches itself back off.

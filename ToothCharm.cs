@@ -5,7 +5,7 @@ using CharmTooth.Net;
 
 namespace CharmTooth
 {
-	/// <summary>Hearty Bite: press E on food to eat it and heal.</summary>
+	/// <summary>Hearty Bite: press E on a held food valuable to eat it and heal.</summary>
 	internal sealed class ToothCharm : Charm
 	{
 		internal const string PrefabName = "Valuable Museum Tooth";
