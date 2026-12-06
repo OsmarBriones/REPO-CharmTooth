@@ -55,10 +55,11 @@ namespace CharmTooth.Net
 			}
 
 			ValuableObject? valuable = grabObject.GetComponent<ValuableObject>();
-			EnemyHealth? monster = valuable == null ? SmallMonsters.HealthOf(grabObject) : null;
-			if (valuable == null && monster == null)
+			EnemyBombThrowerHead? head = valuable == null ? BombHeads.EdibleHead(grabObject) : null;
+			EnemyHealth? monster = valuable == null && head == null ? SmallMonsters.HealthOf(grabObject) : null;
+			if (valuable == null && head == null && monster == null)
 			{
-				charm.LogDebug($"Host: eat request ignored, {grabObject.name} is neither a valuable nor a small monster");
+				charm.LogDebug($"Host: eat request ignored, {grabObject.name} is neither a valuable, a bomb head nor a small monster");
 				return;
 			}
 
@@ -72,6 +73,16 @@ namespace CharmTooth.Net
 			if (grabber == null || !grabObject.playerGrabbing.Contains(grabber))
 			{
 				charm.LogDebug($"Host: eat request ignored, the sender is not holding {grabObject.name}");
+				return;
+			}
+
+			if (head != null)
+			{
+				// The sender lets go first (the vanilla way for the host to make a player release), then the head is switched off
+				// before it can explode; the thrower grows a new one later. The owner heals itself with a fixed amount.
+				grabber.OverrideGrabRelease(-1);
+				head.UpdateState(EnemyBombThrowerHead.State.Disabled);
+				charm.LogDebug($"Host: {grabObject.name} (key {key}) eaten, its explosion is cancelled");
 				return;
 			}
 

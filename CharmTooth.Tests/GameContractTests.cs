@@ -69,6 +69,31 @@ public class GameContractTests
 		RequireMethod("PlayerHealth", "Heal", 2);
 	}
 
+	[TestMethod]
+	public void Monsters_HaveTheSizeAndHealthWeRead()
+	{
+		// A held small monster carries an EnemyRigidbody that leads to the Enemy; the host kills it and heals the sender.
+		RequireField("EnemyRigidbody", "enemy");
+		RequireField("Enemy", "Type");
+		RequireField("Enemy", "Health");
+		RequireField("Enemy", "HasHealth");
+		RequireField("EnemyHealth", "dead");
+		RequireField("EnemyHealth", "healthCurrent");
+		RequireMethod("EnemyHealth", "Hurt", 2);
+		RequireField("EnemyType", "VeryLight");
+		RequireField("EnemyType", "Light");
+		RequireMethod("PlayerHealth", "HealOther", 2);
+	}
+
+	[TestMethod]
+	public void BombHead_HasTheStateWeRead()
+	{
+		// Both teeth eat the bomb thrower's head while it spawns or is active, by switching it to Disabled before it explodes.
+		RequireField("EnemyBombThrowerHead", "currentState");
+		RequireMethod("EnemyBombThrowerHead", "UpdateState", 1);
+		RequireMethod("PhysGrabber", "OverrideGrabRelease", 2);
+	}
+
 	// ---- Helpers ----
 
 	private static void RequireMethod(string type, string method, int parameterCount)

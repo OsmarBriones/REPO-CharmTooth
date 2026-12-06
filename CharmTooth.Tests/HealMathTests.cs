@@ -69,4 +69,16 @@ public class HealMathTests
 	{
 		Assert.AreEqual(0f, HealMath.ValueEaten(healed, rate, current));
 	}
+
+	[DataTestMethod]
+	[DataRow(100, 20)]
+	[DataRow(20, 20)]
+	[DataRow(7, 7)]
+	[DataRow(1, 1)]
+	[DataRow(0, 0)]
+	[DataRow(-5, 0)]
+	public void HeadHeal_IsTwentyLimitedByMissingHealth(int missing, int expected)
+	{
+		Assert.AreEqual(expected, HealMath.HeadHeal(missing));
+	}
 }

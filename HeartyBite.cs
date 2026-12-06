@@ -50,10 +50,11 @@ namespace CharmTooth
 			}
 
 			ValuableObject? valuable = held.GetComponent<ValuableObject>();
-			bool monster = valuable == null && SmallMonsters.IsEdible(held);
-			if (valuable == null && !monster)
+			bool head = valuable == null && BombHeads.EdibleHead(held) != null;
+			bool monster = valuable == null && !head && SmallMonsters.IsEdible(held);
+			if (valuable == null && !head && !monster)
 			{
-				if (debug) Charm.LogDebug($"Hearty Bite: E pressed holding {held.name}, which is neither a valuable nor a small monster");
+				if (debug) Charm.LogDebug($"Hearty Bite: E pressed holding {held.name}, which is neither a valuable, a bomb head nor a small monster");
 				return;
 			}
 
@@ -69,7 +70,7 @@ namespace CharmTooth
 			int missing = health.maxHealth - health.health;
 
 			// A monster is eaten whole and the host heals as much health as it had (only the host knows it), so here only "is anything missing" matters.
-			int amount = valuable != null ? HealMath.HealAmount(valuable.dollarValueCurrent, Charm.HealPerHundredDollars.Value, missing) : (missing > 0 ? 1 : 0);
+			int amount = valuable != null ? HealMath.HealAmount(valuable.dollarValueCurrent, Charm.HealPerHundredDollars.Value, missing) : head ? HealMath.HeadHeal(missing) : (missing > 0 ? 1 : 0);
 			if (amount <= 0)
 			{
 				if (debug) Charm.LogDebug($"Hearty Bite: nothing to heal with {held.name} (health {health.health}/{health.maxHealth}), it is kept");
@@ -83,7 +84,7 @@ namespace CharmTooth
 			}
 
 			Charm.Recent.TryAdd(key, Time.time, EatenMemorySeconds);
-			if (debug) Charm.LogDebug($"Hearty Bite: eating {held.name} (key {key}), {(monster ? "a small monster, eaten whole" : $"value {valuable!.dollarValueCurrent:0}, healing {amount}")} ({health.health}/{health.maxHealth})");
+			if (debug) Charm.LogDebug($"Hearty Bite: eating {held.name} (key {key}), {(monster ? "a small monster, eaten whole" : head ? $"a bomb head, healing {amount}" : $"value {valuable!.dollarValueCurrent:0}, healing {amount}")} ({health.health}/{health.maxHealth})");
 
 			// Order matters: the request goes out while the Tooth is still active; the wear that follows may break it.
 			if (monster)

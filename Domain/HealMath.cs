@@ -30,6 +30,15 @@ namespace CharmTooth.Domain
 			return Math.Min(whole, missingHealth);
 		}
 
+		/// <summary>Health points eating a bomb thrower's head heals (the head has no health or value of its own).</summary>
+		internal const int BombHeadHeal = 20;
+
+		/// <summary>Health points a bite on a bomb head heals: <see cref="BombHeadHeal"/>, never more than the <paramref name="missingHealth"/> the player lacks, 0 when none is missing.</summary>
+		internal static int HeadHeal(int missingHealth)
+		{
+			return missingHealth <= 0 ? 0 : Math.Min(BombHeadHeal, missingHealth);
+		}
+
 		/// <summary>
 		/// Dollars a bite takes from a valuable: what <paramref name="healed"/> health points are worth at <paramref name="hpPerHundredDollars"/>
 		/// per $100, rounded up so a bite is never free, and never more than the valuable still has. 0 when nothing was healed.

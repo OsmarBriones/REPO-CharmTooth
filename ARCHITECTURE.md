@@ -15,6 +15,10 @@ While the Tooth is pocketed, pressing E while holding any valuable or a small mo
 
 `SmallMonsters.HealthOf` accepts a held object that has an `EnemyRigidbody` whose `Enemy.Type` is `VeryLight` or `Light` and whose `EnemyHealth` is alive. The owner only checks that some health is missing, sends `SendToHost("eat", key, 0)` and wears the Tooth; it does not heal. The host (`BiteHost.EatMonster`) reads `EnemyHealth.healthCurrent` (only the host knows it), kills the monster with `EnemyHealth.Hurt(1000000, ...)` (the large number beats any damage resistance) and heals the sender with `PlayerHealth.HealOther(health, true)`, which reaches the owner's machine. If the monster is still alive after the hit the sender is not healed.
 
+## Bomb thrower head
+
+`BombHeads.EdibleHead` accepts a held object that has an `EnemyBombThrowerHead` whose `currentState` is `Spawn` or `Active` (not `Disabled` or `Explode`). The head is the ball the Bomb Thrower detaches and sends after the players; it explodes after a few seconds. The owner heals a fixed 20 HP (`HeadHeal`, limited by the missing health) and sends `SendToHost("eat", key, amount)`; the host makes the sender let go (`PhysGrabber.OverrideGrabRelease`) and calls `EnemyBombThrowerHead.UpdateState(State.Disabled)`, which the game replicates to everyone. The thrower grows a new head later. The amount sent is ignored for a head.
+
 ## Settings
 
 | Setting | Type | Range | Default | Notes |
