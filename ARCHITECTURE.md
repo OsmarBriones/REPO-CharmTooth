@@ -4,12 +4,16 @@ A Charm mod (layer 3 of the PocketCharms family): one valuable, one power. It de
 
 ## The power: Hearty Bite
 
-While the Tooth is pocketed, pressing E while holding any valuable takes a bite: the owner heals and the valuable loses the value it healed (the game destroys it under 15% of its original value).
+While the Tooth is pocketed, pressing E while holding any valuable or a small monster takes a bite. A valuable loses the value the owner healed (the game destroys it under 15% of its original value); a monster is eaten whole and the host heals the owner with its health.
 
 - `ToothCharm : Charm` registers the prefab name `Valuable Museum Tooth`, the defaults (wear 20%, no cooldown) and any extra host-synced settings.
-- `HeartyBite` (a `MonoBehaviour` on the plugin object, owner side) polls `SemiFunc.InputDown(InputKey.Interact)` while `Charm.IsActive`. The held object is `PhysGrabber.instance.grabbedPhysGrabObject` while `PhysGrabber.grabbed`. It needs a `ValuableObject`, computes the heal from its current value and the missing health (`HealMath.HealAmount`, nothing when full), then sends `SendToHost("eat", key, healed)`, calls `Charm.TryUse()` (wear) and `PlayerHealth.Heal(amount, true)`. A short-lived set of bitten keys (0.5 s) stops a double press from healing twice from the same, not yet updated, value.
+- `HeartyBite` (a `MonoBehaviour` on the plugin object, owner side) polls `SemiFunc.InputDown(InputKey.Interact)` while `Charm.IsActive`. The held object is `PhysGrabber.instance.grabbedPhysGrabObject` while `PhysGrabber.grabbed`. It needs a `ValuableObject` (or a small monster, see below), computes the heal from its current value and the missing health (`HealMath.HealAmount`, nothing when full), then sends `SendToHost("eat", key, healed)`, calls `Charm.TryUse()` (wear) and `PlayerHealth.Heal(amount, true)`. A short-lived set of bitten keys (0.5 s) stops a double press from healing twice from the same, not yet updated, value.
 - `Net/BiteHost` (host side, self-contained so Gold Tooth can mirror it) handles `OnHostRequest`: it finds the valuable (Photon view id in multiplayer; the sender's held valuable alone, where view ids are 0), checks it is not dead, not pocketed (`PocketsApi.IsPocketed`) and in the sender's `PhysGrabObject.playerGrabbing`; then it computes the value the healed health is worth (`HealMath.ValueEaten`, with the host's rate) and calls `PhysGrabObjectImpactDetector.Break(value, position, breakLevelLight, true)`, the game's own routine: the value drops on every machine, the loss number floats up, and under 15% of the original value the game destroys the valuable.
 - `Domain/HealMath` (heal amount, value eaten) is game-free and unit tested.
+
+## Small monsters
+
+`SmallMonsters.HealthOf` accepts a held object that has an `EnemyRigidbody` whose `Enemy.Type` is `VeryLight` or `Light` and whose `EnemyHealth` is alive. The owner only checks that some health is missing, sends `SendToHost("eat", key, 0)` and wears the Tooth; it does not heal. The host (`BiteHost.EatMonster`) reads `EnemyHealth.healthCurrent` (only the host knows it), kills the monster with `EnemyHealth.Hurt(1000000, ...)` (the large number beats any damage resistance) and heals the sender with `PlayerHealth.HealOther(health, true)`, which reaches the owner's machine. If the monster is still alive after the hit the sender is not healed.
 
 ## Settings
 
