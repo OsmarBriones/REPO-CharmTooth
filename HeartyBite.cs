@@ -5,14 +5,14 @@ using UnityEngine;
 namespace CharmTooth
 {
 	/// <summary>
-	/// Hearty Bite, owner side: while the Tooth is pocketed, pressing E (the game's Interact key) with a food valuable in hand
-	/// eats it. The bite heals the owner (health is owner-only) and asks the host to destroy the valuable
-	/// (<see cref="FoodHost"/>). The Tooth wears by <c>WearPercent</c> per bite.
+	/// Hearty Bite, owner side: while the Tooth is pocketed, pressing E (the game's Interact key) with a valuable in hand
+	/// eats it. The bite heals the owner (health is owner-only) and asks the host to take the eaten value from the valuable
+	/// (<see cref="BiteHost"/>). The Tooth wears by <c>WearPercent</c> per bite.
 	/// </summary>
 	internal sealed class HeartyBite : MonoBehaviour
 	{
-		/// <summary>How long a valuable stays on the "already eaten" list, so a double press cannot heal twice.</summary>
-		private const float EatenMemorySeconds = 5f;
+		/// <summary>How long a valuable stays on the "just bitten" list: its new value takes a moment to arrive, and a second press before then would heal from the old value.</summary>
+		private const float EatenMemorySeconds = 0.5f;
 
 		internal ToothCharm Charm { get; set; } = null!;
 
@@ -50,31 +50,25 @@ namespace CharmTooth
 			}
 
 			ValuableObject? valuable = held.GetComponent<ValuableObject>();
-			if (valuable == null || !FoodList.IsFood(Charm.Foods, held.name))
+			if (valuable == null)
 			{
-				if (debug) Charm.LogDebug($"Hearty Bite: E pressed holding {held.name}, which is not food");
+				if (debug) Charm.LogDebug($"Hearty Bite: E pressed holding {held.name}, which is not a valuable");
 				return;
 			}
 
-			int key = FoodHost.KeyOf(held);
+			int key = BiteHost.KeyOf(held);
 			Charm.Recent.Prune(Time.time);
 			if (Charm.Recent.Contains(key, Time.time))
 			{
-				if (debug) Charm.LogDebug($"Hearty Bite: {held.name} (key {key}) is already being eaten");
+				if (debug) Charm.LogDebug($"Hearty Bite: {held.name} (key {key}) was just bitten, wait for its value to update");
 				return;
 			}
 
 			PlayerHealth health = avatar.playerHealth;
-			if (!HealMath.MayEat(health.health, health.maxHealth, Charm.EatAtFullHealth.Value >= 0.5f))
-			{
-				if (debug) Charm.LogDebug($"Hearty Bite: health is full ({health.health}/{health.maxHealth}), the food is kept");
-				return;
-			}
-
-			int amount = HealMath.HealAmount(valuable.dollarValueCurrent, Charm.HealPerHundredDollars.Value);
+			int amount = HealMath.HealAmount(valuable.dollarValueCurrent, Charm.HealPerHundredDollars.Value, health.maxHealth - health.health);
 			if (amount <= 0)
 			{
-				if (debug) Charm.LogDebug($"Hearty Bite: {held.name} worth {valuable.dollarValueCurrent:0} would heal nothing, the food is kept");
+				if (debug) Charm.LogDebug($"Hearty Bite: nothing to heal with {held.name} worth {valuable.dollarValueCurrent:0} (health {health.health}/{health.maxHealth}), the valuable is kept");
 				return;
 			}
 
@@ -88,7 +82,7 @@ namespace CharmTooth
 			if (debug) Charm.LogDebug($"Hearty Bite: eating {held.name} (key {key}, value {valuable.dollarValueCurrent:0}), healing {amount} ({health.health}/{health.maxHealth})");
 
 			// Order matters: the request goes out while the Tooth is still active; the wear that follows may break it.
-			Charm.SendToHost(ToothCharm.EatAction, key);
+			Charm.SendToHost(ToothCharm.EatAction, key, amount);
 			Charm.TryUse();
 			health.Heal(amount, true);
 		}

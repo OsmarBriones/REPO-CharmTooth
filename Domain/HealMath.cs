@@ -2,35 +2,47 @@ using System;
 
 namespace CharmTooth.Domain
 {
-	/// <summary>Game-free rules of Hearty Bite: how much health a bite of a given value restores. Unit tested.</summary>
+	/// <summary>Game-free rules of Hearty Bite: how much a bite heals and how much of the valuable it eats. Unit tested.</summary>
 	internal static class HealMath
 	{
+		/// <summary>Most health points one bite can heal; the game clamps to the player's maximum anyway.</summary>
+		internal const int MaxHeal = 10000;
+
 		/// <summary>
-		/// Health points restored by eating a valuable worth <paramref name="value"/> dollars, at <paramref name="hpPerHundredDollars"/>
-		/// points per $100. Rounded to the nearest whole point (halves go up). When both the value and the rate are above 0 the result
-		/// is at least 1; otherwise it is 0 (nothing to heal). Never negative.
+		/// Health points one bite heals: <paramref name="hpPerHundredDollars"/> for every $100 of <paramref name="value"/>, rounded to the
+		/// nearest whole point (halves go up) and at least 1, but never more than the <paramref name="missingHealth"/> the player lacks.
+		/// 0 when there is nothing to heal, no value, or no rate.
 		/// </summary>
-		internal static int HealAmount(float value, float hpPerHundredDollars)
+		internal static int HealAmount(float value, float hpPerHundredDollars, int missingHealth)
 		{
-			if (!(value > 0f) || !(hpPerHundredDollars > 0f))
+			if (missingHealth <= 0 || float.IsNaN(value) || float.IsNaN(hpPerHundredDollars) || !(value > 0f) || !(hpPerHundredDollars > 0f))
 			{
 				return 0;
 			}
 
 			double points = value / 100.0 * hpPerHundredDollars;
-			if (points >= int.MaxValue)
+			int whole = points >= MaxHeal ? MaxHeal : (int)Math.Round(points, MidpointRounding.AwayFromZero);
+			if (whole < 1)
 			{
-				return int.MaxValue;
+				whole = 1;
 			}
 
-			int rounded = (int)Math.Round(points, MidpointRounding.AwayFromZero);
-			return rounded < 1 ? 1 : rounded;
+			return Math.Min(whole, missingHealth);
 		}
 
-		/// <summary>True when the bite may go ahead: below full health, or at full health only when the setting allows it.</summary>
-		internal static bool MayEat(int health, int maxHealth, bool eatAtFullHealth)
+		/// <summary>
+		/// Dollars a bite takes from a valuable: what <paramref name="healed"/> health points are worth at <paramref name="hpPerHundredDollars"/>
+		/// per $100, rounded up so a bite is never free, and never more than the valuable still has. 0 when nothing was healed.
+		/// </summary>
+		internal static float ValueEaten(int healed, float hpPerHundredDollars, float currentValue)
 		{
-			return eatAtFullHealth || health < maxHealth;
+			if (healed <= 0 || float.IsNaN(hpPerHundredDollars) || !(hpPerHundredDollars > 0f) || !(currentValue > 0f))
+			{
+				return 0f;
+			}
+
+			double cost = Math.Ceiling(healed * 100.0 / hpPerHundredDollars);
+			return (float)Math.Min(cost, currentValue);
 		}
 	}
 }

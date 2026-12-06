@@ -51,7 +51,10 @@ public class GameContractTests
 		RequireField("PhysGrabObject", "playerGrabbing");
 		RequireField("PhysGrabObject", "dead");
 		RequireField("PhysGrabObject", "photonView");
-		RequireMethod("PhysGrabObject", "DestroyPhysGrabObject", 0);
+		RequireField("PhysGrabObject", "dead");
+		RequireField("PhysGrabObject", "impactDetector");
+		RequireField("PhysGrabObjectImpactDetector", "breakLevelLight");
+		RequireMethod("PhysGrabObjectImpactDetector", "Break", 4);
 	}
 
 	[TestMethod]

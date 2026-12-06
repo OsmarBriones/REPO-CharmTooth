@@ -2,7 +2,7 @@
     "name":  "CharmTooth",
     "version_number":  "1.0.0",
     "website_url":  "https://github.com/OsmarBriones/REPO-CharmTooth",
-    "description":  "Hearty Bite: with a Tooth in your pocket, hold a food valuable and press E to eat it and heal. Needs Pockets and CharmCore. Everyone in the lobby needs it.",
+    "description":  "Hearty Bite: with a Tooth in your pocket, hold any valuable and press E to eat it and heal. Needs Pockets and CharmCore. Everyone in the lobby needs it.",
     "dependencies":  [
                          "BepInEx-BepInExPack-5.4.2304",
                          "OsmarBriones-Pockets-1.0.1",

@@ -7,10 +7,10 @@ namespace CharmTooth.Net
 {
 	/// <summary>
 	/// Host side of Hearty Bite, and the identification of a valuable across machines. Self-contained so the Gold Tooth mod can mirror it.
-	/// Only the host may destroy a valuable, so the owner sends the valuable's key and the host checks the bite is legitimate
-	/// (the sender carries the Tooth, the valuable is food, the sender is holding it, nobody has it in a pocket) before destroying it.
+	/// Only the host may change a valuable's value, so the owner sends the valuable's key and the health it healed, and the host checks the
+	/// bite is legitimate (the sender carries the Tooth, the valuable is not pocketed, the sender is holding it) before taking the value away.
 	/// </summary>
-	internal static class FoodHost
+	internal static class BiteHost
 	{
 		/// <summary>Opaque key of a valuable: the Photon view id in multiplayer, the Unity instance id alone (where every view id is 0).</summary>
 		internal static int KeyOf(PhysGrabObject grabObject)
@@ -35,12 +35,12 @@ namespace CharmTooth.Net
 			return held != null && held.gameObject.GetInstanceID() == key ? held : null;
 		}
 
-		/// <summary>Runs on the host (or alone). Validates the request and destroys the eaten valuable.</summary>
+		/// <summary>Runs on the host (or alone). Validates the request and takes the eaten value away from the valuable.</summary>
 		internal static void HandleEat(ToothCharm charm, PlayerAvatar sender, object[] args)
 		{
-			if (args.Length < 1 || args[0] is not int key)
+			if (args.Length < 2 || args[0] is not int key || args[1] is not int healed)
 			{
-				charm.LogDebug("Host: eat request without a valuable key, ignored");
+				charm.LogDebug("Host: eat request without a valuable key and a heal amount, ignored");
 				return;
 			}
 
@@ -52,9 +52,9 @@ namespace CharmTooth.Net
 			}
 
 			ValuableObject? valuable = grabObject.GetComponent<ValuableObject>();
-			if (valuable == null || !FoodList.IsFood(charm.Foods, grabObject.name))
+			if (valuable == null)
 			{
-				charm.LogDebug($"Host: eat request ignored, {grabObject.name} is not food");
+				charm.LogDebug($"Host: eat request ignored, {grabObject.name} is not a valuable");
 				return;
 			}
 
@@ -71,11 +71,19 @@ namespace CharmTooth.Net
 				return;
 			}
 
-			charm.LogDebug($"Host: {grabObject.name} (key {key}) eaten, destroying it");
+			PhysGrabObjectImpactDetector? detector = grabObject.impactDetector;
+			float eaten = HealMath.ValueEaten(Mathf.Clamp(healed, 0, HealMath.MaxHeal), charm.HealPerHundredDollars.Value, valuable.dollarValueCurrent);
+			if (detector == null || eaten <= 0f)
+			{
+				charm.LogDebug($"Host: eat request ignored, nothing to take from {grabObject.name}");
+				return;
+			}
 
-			// The sender lets go first (the vanilla way for the host to make a player release), then the valuable disappears on every machine.
-			grabber.OverrideGrabRelease(-1);
-			grabObject.DestroyPhysGrabObject();
+			charm.LogDebug($"Host: {grabObject.name} (key {key}) loses {eaten:0} of {valuable.dollarValueCurrent:0}");
+
+			// The game's own break routine: the value drops on every machine, the floating loss number shows,
+			// and under 15% of its original value the valuable is destroyed (a fully eaten one is gone).
+			detector.Break(eaten, grabObject.transform.position, detector.breakLevelLight, true);
 		}
 	}
 }

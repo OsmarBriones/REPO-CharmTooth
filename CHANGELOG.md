@@ -7,6 +7,6 @@
 
 ### Added
 - Holding the Tooth shows what it does at the bottom of the screen, with the settings the host chose.
-- Hearty Bite: while the Tooth is pocketed, pressing E with a food valuable in hand eats it (the host destroys it) and heals 5 HP per $100 of its value; 20% wear per bite.
-- Settings `HealPerHundredDollars`, `EatAtFullHealth` and the local `FoodNames` list.
+- Hearty Bite: while the Tooth is pocketed, pressing E with any valuable in hand takes a bite: you heal 20 HP per $100 of its value, never more than the health you are missing, and the valuable loses the same amount of value (it is not destroyed until it falls under 15% of its original value). The Tooth wears 20% per bite.
+- Setting `HealPerHundredDollars` (0 to 100).
 - `Debug.DebugMode` (off by default): puts the Tooth on the floor at the start of each level and writes detailed logs.

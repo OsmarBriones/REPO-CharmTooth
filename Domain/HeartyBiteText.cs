@@ -9,7 +9,7 @@ namespace CharmTooth.Domain
 		{
 			return healPerHundredDollars <= 0f
 				? null
-				: $"Hold a food valuable and press [interact] to eat it. You heal {Number(healPerHundredDollars)} HP for every $100 it is worth.";
+				: $"Hold a valuable and press [interact] to eat it. You heal {Number(healPerHundredDollars)} HP for every $100 of its value you eat.";
 		}
 
 		private static string Number(float value) => value.ToString("0.##", CultureInfo.InvariantCulture);
