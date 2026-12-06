@@ -7,7 +7,7 @@ Hearty Bite: while the Tooth is in your pocket, hold a valuable or a small monst
 ## How to Use
 
 1. Find the **Tooth** valuable and store it in a free inventory slot with [Pockets](https://thunderstore.io/c/repo/p/OsmarBriones/Pockets/) (grab it, press the slot key).
-2. Pick up any valuable, or grab a small monster, and while holding it press **E**. A valuable is eaten bit by bit: you heal 20 health points for every $100 of its value you eat, and it loses exactly that much value. A monster is eaten whole: it dies and you heal as much health as it had. The head the Bomb Thrower sends after you can be eaten too, while it is rolling toward you: it heals 20 health points and never explodes. A bite at full health does nothing.
+2. Pick up any valuable, or grab a small monster, and while holding it press **E**. A valuable is eaten bit by bit: you heal 20 health points for every $100 of its value you eat, and it loses exactly that much value. A monster is eaten whole: it dies and you heal as much health as it had. The head the Cleanup Crew sends after you can be eaten too, while it is rolling toward you: it heals 20 health points and never explodes. A bite at full health does nothing.
 3. Take the valuable out of the pocket and the power stops.
 
 Not sure what it does? Hold the Tooth and a short description appears at the bottom of the screen.
@@ -15,7 +15,7 @@ Not sure what it does? Hold the Tooth and a short description appears at the bot
 ## Features
 
 - **Hearty Bite:** valuables and small monsters become health. A valuable heals 20 points per $100 of its value, never more than the health you are missing, and loses that value (the game breaks it once it falls under 15% of its original value). A monster is eaten whole and heals as much health as it had. At full health nothing happens and nothing is lost.
-- **It costs the Tooth:** each bite wears away 20% of its original value, and a worn-out Tooth breaks. Monsters count as small when the game classes them as very light or light. The Bomb Thrower grows a new head later.
+- **It costs the Tooth:** each bite wears away 20% of its original value, and a worn-out Tooth breaks. Monsters count as small when the game classes them as very light or light. The Cleanup Crew grows a new head later.
 - **Everything is configurable:** wear and how much each $100 heals. The host's choices apply to everyone.
 
 ## Requirements
